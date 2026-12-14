@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satish Kakde — Software Engineer | Node.js, Python, Django</title>
+  <meta name="description" content="Satish Kakde — Software Engineer with 2+ years in Node.js, Python, Django, REST APIs & Microservices. Backend developer for AI, OTT and News platforms." />
+  <meta name="author" content="Satish Kakde" />
+  <meta name="theme-color" content="#0b1026" />
+  <!-- Open Graph (for sharing on LinkedIn / WhatsApp) -->
+  <meta property="og:title" content="Satish Kakde — Software Engineer" />
+  <meta property="og:description" content="Backend Developer • Node.js • Python • Django • REST APIs • Microservices" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    /* Set theme before CSS paints (no flash). Stored choice wins, else dark. */
+    try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'dark'; }
+    catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#about">Skip to content</a>
+  <!-- Fixed full-page 3D background (galaxies / black holes / stars under all content) -->
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <!-- ========== NAV ========== -->
+  <header class="nav" id="topnav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="Satish Kakde home">
+        <span class="logo-mark">SK</span><span class="logo-text">Satish<em>Kakde</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="btn btn-sm btn-primary nav-cta">Hire Me</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section id="home" class="hero">
+      <div class="hero-glow glow-a" aria-hidden="true"></div>
+      <div class="hero-glow glow-b" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <p class="eyebrow"><span class="pulse-dot"></span> Available for opportunities · Pune, India</p>
+          <h1>Hi, I'm <span class="grad-text">Satish Kakde</span></h1>
+          <p class="typed-line"><span id="typed" aria-label="Software Engineer"></span><span class="caret" aria-hidden="true">|</span></p>
+          <p class="hero-sub">
+            Software Engineer with <strong>2+ years</strong> of experience building secure,
+            high-performance REST APIs &amp; backend services with <strong>Node.js, Python &amp; Django</strong>
+            for AI, OTT streaming and news platforms.
+          </p>
+          <div class="hero-btns">
+            <a href="#projects" class="btn btn-primary">View My Work →</a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://github.com/kakdess2407" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 1.28 1.06.54 2.21 1.28 1.55.4 1.06.73 3.1 1.06a11.5 11.5 0 0 0 8.36-10.4A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/kakde-satish-37592922b" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.22 8.09h4.56V23H.22V8.09ZM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.24h-4.55v-7.31c0-1.74-.03-3.99-2.43-3.99-2.44 0-2.81 1.9-2.81 3.86V23H8.34V8.09Z"/></svg>
+              LinkedIn
+            </a>
+            <a href="mailto:satishkakde7447@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              Email
+            </a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong><span class="counter" data-target="2">0</span>+</strong><span>Years Experience</span></div>
+            <div class="stat"><strong><span class="counter" data-target="3">0</span></strong><span>Production Platforms</span></div>
+            <div class="stat"><strong><span class="counter" data-target="8.95" data-decimals="2">0</span></strong><span>MCA CGPA</span></div>
+          </div>
+        </div>
+
+        <!-- 3D Profile Card -->
+        <div class="hero-visual reveal" style="--d:.15s">
+          <div class="profile-3d scene" data-tilt>
+            <div class="tilt-inner">
+              <div class="avatar-ring"><img class="avatar-img" src="assets/profile.jpg" alt="Satish Kakde — Software Engineer" width="128" height="128" /></div>
+              <h2>Satish Kakde</h2>
+              <p class="role">Software Engineer</p>
+              <p class="stack">Node.js · Python · Django · REST APIs</p>
+              <div class="mini-tags">
+                <span>Microservices</span><span>JWT Auth</span><span>PostgreSQL</span><span>MySQL</span>
+              </div>
+              <a href="#contact" class="btn btn-primary btn-full">Let's Work Together</a>
+              <div class="glare" aria-hidden="true"></div>
+            </div>
+          </div>
+          <span class="float-badge badge-1" aria-hidden="true">🐍 Python</span>
+          <span class="float-badge badge-2" aria-hidden="true">🟢 Node.js</span>
+          <span class="float-badge badge-3" aria-hidden="true">⚡ REST APIs</span>
+          <span class="float-badge badge-4" aria-hidden="true">🗄️ PostgreSQL</span>
+        </div>
+      </div>
+      <a href="#about" class="scroll-down" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="section">
+      <div class="container">
+        <p class="section-eyebrow reveal">About Me</p>
+        <h2 class="section-title reveal">Backend engineer,<br /><span class="grad-text">built for scale &amp; security</span></h2>
+        <div class="about-grid">
+          <article class="glass card-3d reveal" data-tilt>
+            <div class="tilt-inner">
+              <h3>Professional Summary</h3>
+              <p>
+                Software Engineer with 2+ years of professional experience in backend development using
+                Node.js, Python and Django. Skilled in designing and securing RESTful APIs, microservices,
+                MySQL and PostgreSQL database management, authentication &amp; authorization with JWT,
+                API load testing and performance optimization.
+              </p>
+              <p>
+                Hands-on experience integrating Firebase Cloud Messaging (FCM) and Brevo, and delivering
+                backend functionality for AI content-generation, OTT streaming and news platforms.
+                Experienced in collaborating with front-end teams to build and maintain production applications.
+              </p>
+              <ul class="check-list">
+                <li>Secure, production-grade REST APIs</li>
+                <li>JWT &amp; session-based authentication</li>
+                <li>Load testing &amp; query optimization</li>
+                <li>FCM push notifications &amp; Brevo email</li>
+              </ul>
+              <div class="glare" aria-hidden="true"></div>
+            </div>
+          </article>
+          <aside class="glass card-3d reveal" style="--d:.1s" data-tilt>
+            <div class="tilt-inner">
+              <h3>Quick Info</h3>
+              <dl class="info-list">
+                <div><dt>📍 Location</dt><dd>Pune, Maharashtra, India 411014</dd></div>
+                <div><dt>📧 Email</dt><dd><a href="mailto:satishkakde7447@gmail.com">satishkakde7447@gmail.com</a></dd></div>
+                <div><dt>📞 Phone</dt><dd><a href="tel:+918766873158">+91 87668 73158</a></dd></div>
+                <div><dt>💼 Current Role</dt><dd>Software Engineer @ Logituit, Pune</dd></div>
+                <div><dt>🎓 Degree</dt><dd>MCA — CGPA 8.95</dd></div>
+              </dl>
+              <a class="btn btn-ghost btn-full" href="mailto:satishkakde7447@gmail.com?subject=Resume%20Request%20—%20Satish%20Kakde">Request My Résumé ↗</a>
+              <div class="glare" aria-hidden="true"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <p class="section-eyebrow reveal">What I Do Best</p>
+        <h2 class="section-title reveal">Technical <span class="grad-text">Skills</span></h2>
+
+        <div class="skill-bars glass reveal">
+          <div class="bar-row"><span>Python · Django</span><div class="bar"><i data-w="92"></i></div><b>92%</b></div>
+          <div class="bar-row"><span>Node.js · REST APIs · Microservices</span><div class="bar"><i data-w="90"></i></div><b>90%</b></div>
+          <div class="bar-row"><span>MySQL · PostgreSQL · Query Optimization</span><div class="bar"><i data-w="88"></i></div><b>88%</b></div>
+          <div class="bar-row"><span>JWT Auth · API Security</span><div class="bar"><i data-w="87"></i></div><b>87%</b></div>
+          <div class="bar-row"><span>API Load Testing · Performance</span><div class="bar"><i data-w="84"></i></div><b>84%</b></div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass skill-card reveal" data-tilt><div class="tilt-inner"><div class="skill-icon c1">{ }</div><h3>Languages</h3><div class="chips"><span>Python</span><span>JavaScript (Node.js)</span><span>Java</span><span>C</span><span>PHP</span><span>SQL</span></div><div class="glare"></div></div></article>
+          <article class="glass skill-card reveal" style="--d:.05s" data-tilt><div class="tilt-inner"><div class="skill-icon c2">⚙️</div><h3>Backend &amp; APIs</h3><div class="chips"><span>Node.js</span><span>Django</span><span>RESTful APIs</span><span>Microservices</span><span>JWT / Session Auth</span><span>API Security</span><span>3rd-Party APIs</span><span>CMS</span></div><div class="glare"></div></div></article>
+          <article class="glass skill-card reveal" style="--d:.1s" data-tilt><div class="tilt-inner"><div class="skill-icon c3">🗄️</div><h3>Databases</h3><div class="chips"><span>MySQL</span><span>PostgreSQL</span><span>Relational DBs</span><span>Query Optimization</span></div><div class="glare"></div></div></article>
+          <article class="glass skill-card reveal" data-tilt><div class="tilt-inner"><div class="skill-icon c4">🚀</div><h3>Performance &amp; Testing</h3><div class="chips"><span>API Load Testing</span><span>Performance Optimization</span><span>Debugging</span></div><div class="glare"></div></div></article>
+          <article class="glass skill-card reveal" style="--d:.05s" data-tilt><div class="tilt-inner"><div class="skill-icon c5">🔔</div><h3>Integrations</h3><div class="chips"><span>Firebase (FCM)</span><span>Brevo Email</span><span>Push Notifications</span></div><div class="glare"></div></div></article>
+          <article class="glass skill-card reveal" style="--d:.1s" data-tilt><div class="tilt-inner"><div class="skill-icon c6">🎨</div><h3>Frontend &amp; Tools</h3><div class="chips"><span>React.js</span><span>HTML · CSS · SCSS</span><span>Bootstrap</span><span>Git · GitHub</span><span>Linux · Windows</span></div><div class="glare"></div></div></article>
+        </div>
+        <p class="it-note reveal">🛠️ Also skilled in IT Support: OS &amp; driver installation, system configuration, hardware/software setup and basic network troubleshooting.</p>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <p class="section-eyebrow reveal">My Journey</p>
+        <h2 class="section-title reveal">Work <span class="grad-text">Experience</span></h2>
+        <div class="timeline">
+          <article class="glass exp-card reveal" data-tilt><div class="tilt-inner">
+            <span class="exp-date">2024 — Present</span>
+            <h3>Software Engineer</h3>
+            <p class="exp-org">Logituit · Pune</p>
+            <ul>
+              <li>Design, develop and maintain RESTful APIs and backend services in Python and Node.js for live production projects.</li>
+              <li>Delivered backend solutions for AI content-generation, OTT streaming and news platforms, working with front-end teams to integrate APIs.</li>
+              <li>Build and secure APIs, applying security best practices to protect endpoints and data.</li>
+              <li>Perform API load testing to check performance and stability under concurrent traffic.</li>
+              <li>Manage, design and query MySQL and PostgreSQL databases.</li>
+              <li>Use Git and GitHub for version control and collaborative development.</li>
+            </ul><div class="glare"></div>
+          </div></article>
+          <article class="glass exp-card reveal" style="--d:.1s" data-tilt><div class="tilt-inner">
+            <span class="exp-date">2023 — 2024 · 6 months</span>
+            <h3>Full Stack Developer Intern</h3>
+            <p class="exp-org">A2Z InfoTech · Ahilyanagar</p>
+            <ul>
+              <li>Contributed to the development and maintenance of web applications across front-end and back-end.</li>
+              <li>Gained hands-on experience with multiple programming languages and web technologies, from core syntax to application development.</li>
+            </ul><div class="glare"></div>
+          </div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <p class="section-eyebrow reveal">Featured Work</p>
+        <h2 class="section-title reveal">My <span class="grad-text">Projects</span></h2>
+        <div class="projects-grid">
+          <article class="glass project-card reveal" data-tilt><div class="tilt-inner">
+            <div class="project-head grad-1"><span>🤖</span><h3>Eros-Universe</h3><p>AI Video, Audio &amp; Image Generation Platform</p></div>
+            <p class="project-role">Backend Developer</p>
+            <ul>
+              <li>Backend of an AI platform to generate video, audio &amp; image content.</li>
+              <li>Django REST APIs for user management &amp; AI generation requests.</li>
+              <li>Brevo email service + FCM push notifications.</li>
+              <li>JWT &amp; session-based authentication / authorization.</li>
+            </ul>
+            <div class="chips"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>JWT</span><span>FCM</span><span>Brevo</span></div>
+            <div class="glare"></div>
+          </div></article>
+
+          <article class="glass project-card reveal" style="--d:.08s" data-tilt><div class="tilt-inner">
+            <div class="project-head grad-2"><span>🎬</span><h3>Eros Now</h3><p>OTT Entertainment Streaming Platform</p></div>
+            <p class="project-role">Backend Developer</p>
+            <ul>
+              <li>Django backend features for an OTT streaming platform.</li>
+              <li>APIs built to handle high user load, keeping it responsive.</li>
+              <li>PostgreSQL database + CMS for managing platform content.</li>
+            </ul>
+            <div class="chips"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>CMS</span></div>
+            <div class="glare"></div>
+          </div></article>
+
+          <article class="glass project-card reveal" style="--d:.16s" data-tilt><div class="tilt-inner">
+            <div class="project-head grad-3"><span>📰</span><h3>News18</h3><p>News &amp; Entertainment Platform</p></div>
+            <p class="project-role">Backend Developer</p>
+            <ul>
+              <li>Backend services &amp; RESTful APIs in Node.js.</li>
+              <li>Optimized API response time and database queries.</li>
+              <li>API load testing to identify performance bottlenecks.</li>
+            </ul>
+            <div class="chips"><span>Node.js</span><span>MySQL</span><span>REST APIs</span><span>Load Testing</span></div>
+            <div class="glare"></div>
+          </div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EDUCATION ========== -->
+    <section id="education" class="section">
+      <div class="container">
+        <p class="section-eyebrow reveal">Education</p>
+        <h2 class="section-title reveal">Academic <span class="grad-text">Background</span></h2>
+        <div class="edu-grid">
+          <article class="glass edu-card reveal" data-tilt><div class="tilt-inner"><span class="edu-year">2022 — 2024</span><h3>MCA</h3><p>Master of Computer Applications</p><p class="muted">Savitribai Phule Pune University</p><strong class="edu-score">CGPA 8.95</strong><div class="glare"></div></div></article>
+          <article class="glass edu-card reveal" style="--d:.05s" data-tilt><div class="tilt-inner"><span class="edu-year">2019 — 2022</span><h3>Bachelor's Degree</h3><p>Computer Science</p><p class="muted">Savitribai Phule Pune University</p><strong class="edu-score">CGPA 8.95</strong><div class="glare"></div></div></article>
+          <article class="glass edu-card reveal" style="--d:.1s" data-tilt><div class="tilt-inner"><span class="edu-year">2018 — 2020</span><h3>HSC</h3><p>Higher Secondary Certificate</p><p class="muted">Maharashtra State Board</p><strong class="edu-score">64.63%</strong><div class="glare"></div></div></article>
+          <article class="glass edu-card reveal" style="--d:.15s" data-tilt><div class="tilt-inner"><span class="edu-year">2017 — 2018</span><h3>SSC</h3><p>Secondary School Certificate</p><p class="muted">Maharashtra State Board</p><strong class="edu-score">82%</strong><div class="glare"></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <p class="section-eyebrow reveal">Get In Touch</p>
+        <h2 class="section-title reveal">Let's build something <span class="grad-text">great together</span></h2>
+        <div class="contact-grid">
+          <div class="contact-cards">
+            <a class="glass contact-card reveal" href="mailto:satishkakde7447@gmail.com"><span>📧</span><div><small>Email</small><strong>satishkakde7447@gmail.com</strong></div></a>
+            <a class="glass contact-card reveal" style="--d:.05s" href="tel:+918766873158"><span>📞</span><div><small>Phone</small><strong>+91 87668 73158</strong></div></a>
+            <a class="glass contact-card reveal" style="--d:.1s" href="https://www.linkedin.com/in/kakde-satish-37592922b" target="_blank" rel="noopener"><span>in</span><div><small>LinkedIn</small><strong>linkedin.com/in/kakde-satish-37592922b</strong></div></a>
+            <a class="glass contact-card reveal" style="--d:.15s" href="https://github.com/kakdess2407" target="_blank" rel="noopener"><span>⌥</span><div><small>GitHub</small><strong>github.com/kakdess2407</strong></div></a>
+            <div class="glass contact-card reveal" style="--d:.2s"><span>📍</span><div><small>Location</small><strong>Pune, Maharashtra, India 411014</strong></div></div>
+          </div>
+          <form class="glass contact-form reveal" id="contactForm" style="--d:.1s"
+                method="POST" action="https://formsubmit.co/satishkakde7447@gmail.com">
+            <h3>Send a message</h3>
+            <!-- FormSubmit settings (no-JS fallback posts directly to FormSubmit) -->
+            <input type="hidden" name="_subject" value="New message from your Portfolio" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label>Your name<input name="name" required placeholder="John Smith" /></label>
+            <label>Your email<input name="email" type="email" required placeholder="john@example.com" /></label>
+            <label>Subject (optional)<input name="subject" placeholder="Job opportunity / Project enquiry" /></label>
+            <label>Message<textarea name="message" rows="5" required placeholder="Hi Satish, I'd like to discuss..."></textarea></label>
+            <button class="btn btn-primary btn-full" type="submit" id="sendBtn">Send Message ↗</button>
+            <p class="form-note" id="formStatus" role="status" aria-live="polite">Your message is emailed directly to my inbox — no email app needed.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="#home" class="logo"><span class="logo-mark">SK</span><span class="logo-text">Satish<em>Kakde</em></span></a>
+      <p>© <span id="year"></span> Satish Kakde · Software Engineer · Pune, India</p>
+      <div class="footer-links">
+        <a href="https://github.com/kakdess2407" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/kakde-satish-37592922b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:satishkakde7447@gmail.com">Email</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

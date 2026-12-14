@@ -146,12 +146,18 @@
       f.email.focus();
     }
 
-    /* --- 1) Format check: something@something.tld --- */
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal) || emailVal.length > 254) {
+    /* --- 1) Strict format: local@label.label.tld ---
+       (TLD must be letters, >=2 chars; rejects abc@pqr, a@b, a@@x.com,
+       a@x..com, .a@x.com etc. — stricter than the browser's built-in check,
+       which wrongly allows single-word domains like abc@pqr) --- */
+    var atParts = emailVal.split('@');
+    var domain = atParts.length === 2 ? atParts[1] : '';
+    if (emailVal.length > 254 || atParts.length !== 2 || !atParts[0] ||
+        /^\.|\.$|\.\./.test(atParts[0]) ||
+        !/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(domain)) {
       showError('❌ Please enter a correct email (e.g. name@gmail.com) — I will reply to the same email.');
       return;
     }
-    var domain = emailVal.split('@').pop();
 
     /* --- 2) Disposable / temporary / placeholder domains --- */
     var blockedDomains = [

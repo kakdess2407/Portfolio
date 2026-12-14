@@ -150,12 +150,18 @@
     btn.disabled = true;
     btn.textContent = 'Sending…';
     status.className = 'form-note sending';
-    status.textContent = 'Sending your message…';
+    status.textContent = 'Sending… the mail server can take 10–60 seconds sometimes — please wait, don\'t close this page.';
 
+    /* FormSubmit was measured taking 50–77s to accept a submission.
+       Safety timeout (90s) so the button never hangs forever; on timeout
+       the visitor keeps their typed message and gets a direct-email link. */
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timeoutTimer = controller ? setTimeout(function () { controller.abort(); }, 90000) : null;
     fetch('https://formsubmit.co/ajax/satishkakde7447@gmail.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
     })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, data: d }; }); })
       .then(function (res) {
@@ -173,11 +179,16 @@
           throw new Error(serverMsg || 'Send failed');
         }
       })
-      .catch(function () {
+      .catch(function (err) {
+        clearTimeout(timeoutTimer);
         status.className = 'form-note error';
-        status.innerHTML = '❌ Could not send right now. Please email me directly at <a href="mailto:satishkakde7447@gmail.com" style="color:var(--cyan);text-decoration:underline">satishkakde7447@gmail.com</a>';
+        if (err && err.name === 'AbortError') {
+          status.innerHTML = '❌ Sending timed out — the mail server is very slow right now. Your message is still filled above: please press Send again, or email directly at <a href="mailto:satishkakde7447@gmail.com" style="color:var(--cyan);text-decoration:underline">satishkakde7447@gmail.com</a>';
+        } else {
+          status.innerHTML = '❌ Could not send right now. Please email me directly at <a href="mailto:satishkakde7447@gmail.com" style="color:var(--cyan);text-decoration:underline">satishkakde7447@gmail.com</a>';
+        }
       })
-      .then(function () { btn.disabled = false; btn.textContent = 'Send Message ↗'; });
+      .then(function () { clearTimeout(timeoutTimer); btn.disabled = false; btn.textContent = 'Send Message ↗'; });
   });
 
   /* =====================================================================

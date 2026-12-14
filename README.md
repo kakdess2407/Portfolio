@@ -12,24 +12,26 @@ anywhere, including free **GitHub Pages**.
 - 📱💻 **Fully responsive** — mobile, tablet & laptop layouts, mobile hamburger menu
 - ⌨️ Animated typing roles, scroll-reveal animations, animated counters & skill bars
 - 🎨 Modern glassmorphism + indigo/violet/cyan gradients, dark theme
-- 📧 Contact form that **actually sends email** to `satishkakde7447@gmail.com` via FormSubmit (works without a backend — see below)
+- 📧 Contact form that **actually sends email** to `satishkakde7447@gmail.com` via Web3Forms, usually in 1–2 seconds (works without a backend — see below)
 
-## 📧 Contact form — one-time activation (important!)
+## 📧 Contact form — Web3Forms (fast, no activation)
 
-The "Send a message" form sends real email using [FormSubmit](https://formsubmit.co)
-(no server/backend needed, works on GitHub Pages):
+The "Send a message" form sends real email using [Web3Forms](https://web3forms.com)
+(no server/backend needed, works on GitHub Pages, typically delivers in 1–2s):
 
-1. Deploy the site (or just open `index.html` locally).
-2. Fill the form with your own test message and click **Send Message**.
-3. FormSubmit sends a **one-time activation email** to
-   `satishkakde7447@gmail.com` — open it and click **Activate**.
-4. Done ✅ — from then on, every visitor message lands directly in that inbox.
-   (Messages sent before activation are not delivered, so send a second test.)
+1. Get a free access key at web3forms.com with `satishkakde7447@gmail.com`
+   (free plan: 250 emails/month).
+2. The key lives in `index.html` (hidden `access_key` field, no-JS fallback)
+   and in `script.js` (AJAX payload). Access keys are public by design on
+   static sites; optionally lock the key to your domain in the dashboard.
+3. Every visitor message lands directly in that inbox — reply to the
+   visitor's email from there. No activation step, ever.
 
 > Why a third party? A static GitHub Pages site has no server that can send
-> email, and email passwords must never be put in frontend code. FormSubmit
-> relays the message securely instead. The form also works without JavaScript
-> (it then posts straight to FormSubmit).
+> email, and email passwords must never be put in frontend code. Web3Forms
+> relays the message securely instead. (Previously used FormSubmit, which
+> measured 50–77s per submission with occasional HTTP 500s and activation
+> resets — hence the switch.)
 
 ## 📄 Sections
 Home · About · Skills · Experience (Logituit, A2Z InfoTech) · Projects

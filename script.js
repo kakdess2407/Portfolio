@@ -126,10 +126,11 @@
     });
   }
 
-  /* ---------- Contact form -> real email via FormSubmit AJAX (works on GitHub Pages, no backend) ----------
-     NOTE: the FIRST ever submission sends a one-time activation email to
-     satishkakde7447@gmail.com — click "Activate" in that email once, after
-     that every visitor message is delivered straight to the inbox. */
+  /* ---------- Contact form -> real email via Web3Forms AJAX (works on GitHub Pages, no backend) ----------
+     Switched from FormSubmit (measured 50–77s, HTTP 500s, activation resets)
+     to Web3Forms (typically 1–2s, free 250 emails/month, no activation).
+     The access key is public by design on static sites — manage/lock it to
+     your domain at https://web3forms.com dashboard. */
   var contactForm = document.getElementById('contactForm');
   contactForm.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -138,26 +139,23 @@
     var status = document.getElementById('formStatus');
     var subject = (f.subject.value || '').trim();
     var payload = {
+      access_key: '4057c418-4bfc-413f-b267-68dd1f1ea9ee',
       name: f.name.value.trim(),
       email: f.email.value.trim(),
-      subject: subject,
+      subject: subject || 'New message from your Portfolio',
       message: f.message.value.trim(),
-      _subject: subject ? 'Portfolio: ' + subject : 'New message from your Portfolio',
-      _template: 'table',
-      _honey: '',
-      _captcha: 'false'
+      botcheck: ''
     };
     btn.disabled = true;
     btn.textContent = 'Sending…';
     status.className = 'form-note sending';
-    status.textContent = 'Sending… the mail server can take 10–60 seconds sometimes — please wait, don\'t close this page.';
+    status.textContent = 'Sending your message…';
 
-    /* FormSubmit was measured taking 50–77s to accept a submission.
-       Safety timeout (90s) so the button never hangs forever; on timeout
+    /* Safety timeout (25s) so the button never hangs forever; on timeout
        the visitor keeps their typed message and gets a direct-email link. */
     var controller = ('AbortController' in window) ? new AbortController() : null;
-    var timeoutTimer = controller ? setTimeout(function () { controller.abort(); }, 90000) : null;
-    fetch('https://formsubmit.co/ajax/satishkakde7447@gmail.com', {
+    var timeoutTimer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload),
@@ -171,10 +169,6 @@
           status.className = 'form-note success';
           status.textContent = '✅ Message sent successfully! I will reply to your email soon.';
           contactForm.reset();
-        } else if (/activat|confirm/i.test(serverMsg)) {
-          /* One-time setup state (only until the owner clicks Activate once) */
-          status.className = 'form-note error';
-          status.textContent = 'Form is being activated — please try again shortly, or email me directly at satishkakde7447@gmail.com';
         } else {
           throw new Error(serverMsg || 'Send failed');
         }

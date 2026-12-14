@@ -299,12 +299,13 @@
             <div class="glass contact-card reveal" style="--d:.2s"><span>📍</span><div><small>Location</small><strong>Pune, Maharashtra, India 411014</strong></div></div>
           </div>
           <form class="glass contact-form reveal" id="contactForm" style="--d:.1s"
-                method="POST" action="https://formsubmit.co/satishkakde7447@gmail.com">
+                method="POST" action="https://api.web3forms.com/submit">
             <h3>Send a message</h3>
-            <!-- FormSubmit settings (no-JS fallback posts directly to FormSubmit) -->
-            <input type="hidden" name="_subject" value="New message from your Portfolio" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <!-- Web3Forms (no-JS fallback posts directly to Web3Forms).
+                 Access key is public by design for static sites; optionally
+                 lock it to your domain in the web3forms.com dashboard. -->
+            <input type="hidden" name="access_key" value="4057c418-4bfc-413f-b267-68dd1f1ea9ee" />
+            <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" aria-hidden="true" />
             <label>Your name<input name="name" required placeholder="John Smith" /></label>
             <label>Your email<input name="email" type="email" required placeholder="john@example.com" /></label>
             <label>Subject (optional)<input name="subject" placeholder="Job opportunity / Project enquiry" /></label>

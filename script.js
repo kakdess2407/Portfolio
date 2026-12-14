@@ -138,51 +138,127 @@
     var btn = document.getElementById('sendBtn');
     var status = document.getElementById('formStatus');
     var subject = (f.subject.value || '').trim();
+    var emailVal = f.email.value.trim().toLowerCase();
+
+    function showError(msg) {
+      status.className = 'form-note error';
+      status.textContent = msg;
+      f.email.focus();
+    }
+
+    /* --- 1) Format check: something@something.tld --- */
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal) || emailVal.length > 254) {
+      showError('❌ Please enter a correct email (e.g. name@gmail.com) — I will reply to the same email.');
+      return;
+    }
+    var domain = emailVal.split('@').pop();
+
+    /* --- 2) Disposable / temporary / placeholder domains --- */
+    var blockedDomains = [
+      'mailinator.com', 'guerrillamail.com', 'guerrillamailblock.com', 'sharklasers.com', 'grr.la',
+      'spam4.me', 'yopmail.com', 'yopmail.net', 'maildrop.cc', 'mailnesia.com', 'temp-mail.org',
+      'temp-mail.io', 'tempail.com', '10minutemail.com', '10minutemail.net', 'throwaway.email',
+      'trashmail.com', 'trashmail.me', 'fakeinbox.com', 'mintemail.com', 'getnada.com',
+      'emailondeck.com', 'mytemp.email', 'example.com', 'example.org', 'example.net', 'test.com', 'domain.com'
+    ];
+    if (blockedDomains.indexOf(domain) !== -1) {
+      showError('❌ Temporary/fake emails are not accepted. Please use your real email so I can reply.');
+      return;
+    }
+
     var payload = {
       access_key: '4057c418-4bfc-413f-b267-68dd1f1ea9ee',
       name: f.name.value.trim(),
-      email: f.email.value.trim(),
+      email: emailVal,
       subject: subject || 'New message from your Portfolio',
       message: f.message.value.trim(),
       botcheck: ''
     };
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    status.className = 'form-note sending';
-    status.textContent = 'Sending your message…';
 
-    /* Safety timeout (25s) so the button never hangs forever; on timeout
-       the visitor keeps their typed message and gets a direct-email link. */
-    var controller = ('AbortController' in window) ? new AbortController() : null;
-    var timeoutTimer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: controller ? controller.signal : undefined
-    })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, data: d }; }); })
+    function proceed() {
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      status.className = 'form-note sending';
+      status.textContent = 'Sending your message…';
+      /* Safety timeout (25s) so the button never hangs forever; on timeout
+         the visitor keeps their typed message and gets a direct-email link. */
+      var controller = ('AbortController' in window) ? new AbortController() : null;
+      var timeoutTimer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, data: d }; }); })
+        .then(function (res) {
+          var data = res.data || {};
+          var serverMsg = String(data.message || '');
+          if (res.ok && (data.success === true || data.success === 'true')) {
+            status.className = 'form-note success';
+            status.textContent = '✅ Message sent successfully! I will reply to your email soon.';
+            contactForm.reset();
+          } else {
+            throw new Error(serverMsg || 'Send failed');
+          }
+        })
+        .catch(function (err) {
+          clearTimeout(timeoutTimer);
+          status.className = 'form-note error';
+          if (err && err.name === 'AbortError') {
+            status.innerHTML = '❌ Sending timed out — your message is still filled above: please press Send again, or email directly at <a href="mailto:satishkakde7447@gmail.com" style="color:var(--cyan);text-decoration:underline">satishkakde7447@gmail.com</a>';
+          } else {
+            status.innerHTML = '❌ Could not send right now. Please email me directly at <a href="mailto:satishkakde7447@gmail.com" style="color:var(--cyan);text-decoration:underline">satishkakde7447@gmail.com</a>';
+          }
+        })
+        .then(function () { clearTimeout(timeoutTimer); btn.disabled = false; btn.textContent = 'Send Message ↗'; });
+    }
+
+    /* --- 3) Live MX check via DNS-over-HTTPS: does this domain receive mail?
+       Random domains (no MX record, or NXDOMAIN) are rejected. Subdomain
+       emails fall back to the parent domain. If the DNS lookup itself
+       fails/times out we let the message through — never punish a genuine
+       visitor for a lookup outage. --- */
+    btn.disabled = true;
+    btn.textContent = 'Checking…';
+    status.className = 'form-note sending';
+    status.textContent = 'Checking your email…';
+    var mxController = ('AbortController' in window) ? new AbortController() : null;
+    var mxTimer = mxController ? setTimeout(function () { mxController.abort(); }, 6000) : null;
+    function mxLookup(name) {
+      return fetch('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=MX', {
+        signal: mxController ? mxController.signal : undefined
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data || typeof data.Status !== 'number') return 'unknown';
+          var answers = data.Answer || [];
+          if (answers.some(function (a) { return a.type === 15; })) return 'mx';
+          if (answers.some(function (a) { return a.type === 5; })) return 'unknown'; /* CNAME — don't block */
+          return 'nomx';
+        })
+        .catch(function () { return 'unknown'; });
+    }
+    mxLookup(domain)
       .then(function (res) {
-        var data = res.data || {};
-        var serverMsg = String(data.message || '');
-        if (res.ok && (data.success === true || data.success === 'true')) {
-          status.className = 'form-note success';
-          status.textContent = '✅ Message sent successfully! I will reply to your email soon.';
-          contactForm.reset();
+        if (res !== 'nomx') return true; /* MX found, or lookup inconclusive -> pass */
+        var labels = domain.split('.');
+        if (labels.length > 2) {
+          return mxLookup(labels.slice(1).join('.')).then(function (r2) { return r2 !== 'nomx'; });
+        }
+        return false;
+      })
+      .then(function (ok) {
+        clearTimeout(mxTimer);
+        if (ok) {
+          proceed();
         } else {
-          throw new Error(serverMsg || 'Send failed');
+          btn.disabled = false;
+          btn.textContent = 'Send Message ↗';
+          showError('❌ This email domain cannot receive mail. Please enter a correct email (e.g. name@gmail.com) so I can reply.');
         }
       })
-      .catch(function (err) {
-        clearTimeout(timeoutTimer);
-        status.className = 'form-note error';
-        if (err && err.name === 'AbortError') {
-          status.innerHTML = '❌ Sending timed out — the mail server is very slow right now. Your message is still filled above: please press Send again, or email directly at <a href="mailto:satishkakde7447@gmail.com" style="color:var(--cyan);text-decoration:underline">satishkakde7447@gmail.com</a>';
-        } else {
-          status.innerHTML = '❌ Could not send right now. Please email me directly at <a href="mailto:satishkakde7447@gmail.com" style="color:var(--cyan);text-decoration:underline">satishkakde7447@gmail.com</a>';
-        }
-      })
-      .then(function () { clearTimeout(timeoutTimer); btn.disabled = false; btn.textContent = 'Send Message ↗'; });
+      .catch(function () { clearTimeout(mxTimer); proceed(); });
   });
 
   /* =====================================================================
